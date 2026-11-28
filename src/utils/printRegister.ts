@@ -87,7 +87,7 @@ export const printAtmRegister = (
     <html>
       <head>
         <meta charset="utf-8" />
-        <title>Bank of Baroda - ${reportTitle}</title>
+        <title>COMPANY NAME - ${reportTitle}</title>
         <style>
           @page {
             size: A4 landscape;
@@ -163,7 +163,7 @@ export const printAtmRegister = (
       <body>
         <div class="header">
           <div>
-            <div class="bank-name">Bank of Baroda</div>
+            <div class="bank-name">COMPANY NAME</div>
             <div class="report-title">${reportTitle}</div>
           </div>
           <div class="meta">

@@ -1,30 +1,30 @@
 // app/index.tsx
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  View,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
-  SafeAreaView,
-  Platform,
-  KeyboardAvoidingView,
-  ScrollView,
-  ActivityIndicator,
   useWindowDimensions,
+  View,
 } from 'react-native';
 import AdminDashboard from '../components/AdminDashboard';
 import StaffDashboard from '../components/StaffDashboard';
 import { API_URL } from '../config/api';
 import {
   AuthUser,
-  SESSION_DURATION_MS,
+  clearSessionId,
+  formatCountdown,
+  getAuthHeaders,
+  getSessionId,
   IDLE_TIMEOUT_MS,
   saveSessionId,
-  getSessionId,
-  clearSessionId,
-  getAuthHeaders,
-  formatCountdown,
+  SESSION_DURATION_MS,
 } from '../utils/sessionManager';
 
 export default function Index() {
@@ -324,7 +324,7 @@ export default function Index() {
                   <Text style={styles.logoMarkText}>B</Text>
                 </View>
                 <View>
-                  <Text style={styles.bankName}>Bank of Baroda</Text>
+                  <Text style={styles.bankName}>COMPANY NAME</Text>
                   <Text style={styles.bankTagline}>Branch Operations Portal</Text>
                 </View>
               </View>
