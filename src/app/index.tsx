@@ -137,7 +137,7 @@ export default function Index() {
             performLogout(data.error || 'Session expired. Please sign in again.', false);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [currentUser, performLogout]);
 
@@ -163,7 +163,7 @@ export default function Index() {
           performLogout(data.error || 'Session expired. Please sign in again.', false);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [currentUser, performLogout]);
 
   // Global web interaction listeners for 5-minute idle detection
@@ -321,7 +321,7 @@ export default function Index() {
             <View style={[styles.brandPanel, isWideScreen && styles.brandPanelWide]}>
               <View style={styles.logoRow}>
                 <View style={styles.logoMark}>
-                  <Text style={styles.logoMarkText}>B</Text>
+                  <Text style={styles.logoMarkText}>C</Text>
                 </View>
                 <View>
                   <Text style={styles.bankName}>COMPANY NAME</Text>
