@@ -47,7 +47,7 @@ export default function StaffDashboard({
   const [atmRecords, setAtmRecords] = useState<AtmRecord[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [commandText, setCommandText] = useState('');
-  const [viewMode, setViewMode] = useState<'ALL' | 'DELIVERED' | 'BLOCKED'>('ALL');
+  const [viewMode, setViewMode] = useState<'ALL' | 'PENDING' | 'DELIVERED' | 'BLOCKED'>('ALL');
 
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
@@ -113,6 +113,7 @@ export default function StaffDashboard({
 
     const matchesView =
       viewMode === 'ALL' ||
+      (viewMode === 'PENDING' && record.deliveryStatus === 'Pending') ||
       (viewMode === 'DELIVERED' && record.deliveryStatus === 'Delivered') ||
       (viewMode === 'BLOCKED' && record.deliveryStatus === 'Blocked');
 
@@ -172,7 +173,8 @@ export default function StaffDashboard({
 
   const handlePrint = () => {
     onOperation?.();
-    printAtmRegister(filteredRecords, viewMode, { fromDate, toDate });
+    const printableMode = viewMode === 'PENDING' ? 'ALL' : viewMode;
+    printAtmRegister(filteredRecords, printableMode, { fromDate, toDate });
   };
 
   const handleExportCsv = () => {
@@ -284,7 +286,7 @@ export default function StaffDashboard({
         <View style={styles.headerLeft}>
           <View style={styles.headerBrandRow}>
             <View style={styles.miniLogo}>
-              <Text style={styles.miniLogoText}>B</Text>
+              <Text style={styles.miniLogoText}>C</Text>
             </View>
             <View>
               <Text style={styles.appTitle}>Staff Dashboard</Text>
@@ -345,10 +347,16 @@ export default function StaffDashboard({
             <Text style={styles.statLabel}>Verified Cards</Text>
           </TouchableOpacity>
 
-          <View style={styles.statCard}>
+          <TouchableOpacity
+            style={[styles.statCard, viewMode === 'PENDING' && styles.statCardActiveAmber]}
+            onPress={() => {
+              setViewMode(viewMode === 'PENDING' ? 'ALL' : 'PENDING');
+              onOperation?.();
+            }}
+          >
             <Text style={[styles.statValue, { color: '#b45309' }]}>{stats.pending}</Text>
             <Text style={styles.statLabel}>Pending Delivery</Text>
-          </View>
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.statCard, viewMode === 'DELIVERED' && styles.statCardActiveGreen]}
@@ -412,15 +420,24 @@ export default function StaffDashboard({
         </View>
 
         {(viewMode !== 'ALL' || hasDateFilter) && (
-          <View style={[styles.filterAlert, viewMode === 'BLOCKED' && styles.filterAlertBlocked]}>
+          <View
+            style={[
+              styles.filterAlert,
+              viewMode === 'BLOCKED' && styles.filterAlertBlocked,
+              viewMode === 'PENDING' && styles.filterAlertPending,
+            ]}
+          >
             <Text
               style={[
                 styles.filterAlertText,
                 viewMode === 'BLOCKED' && styles.filterAlertTextBlocked,
+                viewMode === 'PENDING' && styles.filterAlertTextPending,
               ]}
             >
               Active Filter:{' '}
-              {viewMode === 'DELIVERED'
+              {viewMode === 'PENDING'
+                ? 'Pending Delivery Cards'
+                : viewMode === 'DELIVERED'
                 ? 'Delivered Cards'
                 : viewMode === 'BLOCKED'
                 ? 'Blocked Cards'
@@ -748,6 +765,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   statCardActiveNavy: { borderColor: '#002060', borderWidth: 2 },
+  statCardActiveAmber: { borderColor: '#b45309', borderWidth: 2 },
   statCardActiveGreen: { borderColor: '#15803d', borderWidth: 2 },
   statCardActiveGray: { borderColor: '#475569', borderWidth: 2 },
   statValue: { fontSize: 20, fontWeight: 'bold', color: '#002060' },
@@ -830,6 +848,8 @@ const styles = StyleSheet.create({
   filterAlertText: { color: '#155724', fontSize: 12, fontWeight: 'bold', textAlign: 'center' },
   filterAlertBlocked: { backgroundColor: '#fdecea', borderColor: '#f5c6cb' },
   filterAlertTextBlocked: { color: '#842029' },
+  filterAlertPending: { backgroundColor: '#fff3cd', borderColor: '#ffe69c' },
+  filterAlertTextPending: { color: '#856404' },
 
   tableWrapper: {
     flex: 1,

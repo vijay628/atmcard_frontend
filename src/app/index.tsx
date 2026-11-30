@@ -246,7 +246,7 @@ export default function Index() {
       setPassword('');
     } catch (error) {
       console.error('Login error:', error);
-      setLoginError(`Unable to reach server at ${API_URL}. Make sure the backend is running.`);
+      setLoginError(`Unable to reach server. Please connect to internet!!.`);
     } finally {
       setIsLoading(false);
     }
