@@ -308,16 +308,22 @@ export default function StaffDashboard({
               </Text>
             </View>
           )}
-          <TextInput
-            style={styles.commandInputInline}
-            placeholder=">_ Cmd (ACARD)"
-            placeholderTextColor="#94a3b8"
-            value={commandText}
-            onChangeText={(text) => setCommandText(text.toUpperCase())}
-            onSubmitEditing={handleCommandSubmit}
-            autoCapitalize="characters"
-            autoCorrect={false}
-          />
+          <View style={styles.commandWrapper}>
+            <TextInput
+              style={styles.commandInputInline}
+              placeholder="Cmd (ACARD)"
+              placeholderTextColor="#94a3b8"
+              value={commandText}
+              onChangeText={setCommandText}
+              onSubmitEditing={handleCommandSubmit}
+              returnKeyType="go"
+              autoCapitalize="characters"
+              autoCorrect={false}
+            />
+            <TouchableOpacity style={styles.commandGoBtn} onPress={handleCommandSubmit}>
+              <Text style={styles.commandGoBtnText}>Go</Text>
+            </TouchableOpacity>
+          </View>
           <TouchableOpacity
             style={styles.pwdBtn}
             onPress={() => {
@@ -713,15 +719,32 @@ const styles = StyleSheet.create({
   },
   sessionPillWarning: { backgroundColor: '#dc3545', borderColor: '#ffffff' },
   sessionPillText: { color: '#ffffff', fontSize: 11, fontWeight: '700' },
-  commandInputInline: {
+  commandWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#ffffff',
     borderRadius: 8,
-    paddingHorizontal: 11,
+    overflow: 'hidden',
+  },
+  commandInputInline: {
+    paddingHorizontal: 10,
     paddingVertical: 7,
     fontSize: 13,
     fontWeight: 'bold',
     color: '#f16623',
-    width: 145,
+    width: 120,
+  },
+  commandGoBtn: {
+    backgroundColor: '#002060',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  commandGoBtnText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: 'bold',
   },
   pwdBtn: {
     backgroundColor: '#334155',
