@@ -448,16 +448,22 @@ export default function AdminDashboard({
               </Text>
             </View>
           )}
-          <TextInput
-            style={styles.commandInputInline}
-            placeholder=">_ Cmd (ACARD)"
-            placeholderTextColor="#94a3b8"
-            value={commandText}
-            onChangeText={(text) => setCommandText(text.toUpperCase())}
-            onSubmitEditing={handleCommandSubmit}
-            autoCapitalize="characters"
-            autoCorrect={false}
-          />
+          <View style={styles.commandWrapper}>
+            <TextInput
+              style={styles.commandInputInline}
+              placeholder="Cmd (ACARD)"
+              placeholderTextColor="#94a3b8"
+              value={commandText}
+              onChangeText={setCommandText}
+              onSubmitEditing={handleCommandSubmit}
+              returnKeyType="go"
+              autoCapitalize="characters"
+              autoCorrect={false}
+            />
+            <TouchableOpacity style={styles.commandGoBtn} onPress={handleCommandSubmit}>
+              <Text style={styles.commandGoBtnText}>Go</Text>
+            </TouchableOpacity>
+          </View>
           <TouchableOpacity
             style={styles.usersBtn}
             onPress={() => {
@@ -970,15 +976,32 @@ const styles = StyleSheet.create({
   },
   sessionPillWarning: { backgroundColor: '#dc3545', borderColor: '#ffffff' },
   sessionPillText: { color: '#e2e8f0', fontSize: 11, fontWeight: '700' },
-  commandInputInline: {
+  commandWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#ffffff',
     borderRadius: 8,
-    paddingHorizontal: 11,
+    overflow: 'hidden',
+  },
+  commandInputInline: {
+    paddingHorizontal: 10,
     paddingVertical: 7,
     fontSize: 13,
     fontWeight: 'bold',
     color: '#002060',
-    width: 145,
+    width: 120,
+  },
+  commandGoBtn: {
+    backgroundColor: '#f16623',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  commandGoBtnText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: 'bold',
   },
   usersBtn: {
     backgroundColor: '#1e3a8a',
