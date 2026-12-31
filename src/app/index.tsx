@@ -194,12 +194,12 @@ export default function Index() {
       const sessionLeft = SESSION_DURATION_MS - (now - lastOperationRef.current);
 
       if (idleLeft <= 0) {
-        performLogout('Auto-logged out: No activity detected for 5 minutes.', true);
+        performLogout('Auto-logged out: No activity detected for 240 minutes.', true);
         return;
       }
 
       if (sessionLeft <= 0) {
-        performLogout('Session expired: 15 minutes elapsed since your last operation.', true);
+        performLogout('Session expired: 420 minutes elapsed since your last operation.', true);
         return;
       }
 

@@ -1,8 +1,8 @@
 // src/utils/sessionManager.ts
 import { Platform } from 'react-native';
 
-export const SESSION_DURATION_MS = 15 * 60 * 1000; // 15 minutes active session
-export const IDLE_TIMEOUT_MS = 5 * 60 * 1000;      // 5 minutes inactivity logout
+export const SESSION_DURATION_MS = 420 * 60 * 1000; // 7 hours active session
+export const IDLE_TIMEOUT_MS = 240 * 60 * 1000;      // 4 hours inactivity logout
 const STORAGE_KEY = 'bob_atm_session_id';
 
 export interface AuthUser {
